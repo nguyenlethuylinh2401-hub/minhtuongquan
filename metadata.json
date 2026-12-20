@@ -1,0 +1,6 @@
+{
+  "name": "Minh Tướng Quán",
+  "description": "Đông Phương Nhân Tướng AI – Eastern Face Reading: Nghiên cứu nhân tướng học phương Đông, phân tích khuôn mặt bằng AI và đối thoại cùng Đông Phương AI.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

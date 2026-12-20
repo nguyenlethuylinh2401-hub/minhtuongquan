@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Phong cách Á Đông hiện đại: Xanh ngọc đậm - Vàng đồng - Nền thanh khiết */
+  --color-canvas: #F6F8F6;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EDF2EF;
+  --color-hairline: #D4DFD9;
+
+  --color-ink: #0F2320;
+  --color-ink-muted: #4B605B;
+
+  --color-jade: #0D3B36;
+  --color-jade-hover: #092B27;
+  --color-jade-soft: #E5EFEA;
+
+  --color-bronze: #B68934;
+  --color-bronze-hover: #966F24;
+  --color-bronze-soft: #F6EFE0;
+
+  --color-caution: #8E352E;
+}
+
+@layer base {
+  html {
+    background-color: #F6F8F6;
+    color: #0F2320;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #0D3B36;
+    outline-offset: 2px;
+  }
+}
+
+.jade-lattice-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(182, 137, 52, 0.14) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(0%);
+    opacity: 0.25;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(340px);
+    opacity: 0.25;
+  }
+}
+
+.scan-beam-anim {
+  animation: scanSweep 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #FFFFFF !important;
+    color: #0F2320 !important;
+  }
+  .print-only-clean {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scan-beam-anim {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
